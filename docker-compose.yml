@@ -1,4 +1,4 @@
-version: "3.8"
+# version: "3.8"
 
 services:
   # --- 1. DATABASE SERVICE ---
@@ -7,12 +7,18 @@ services:
     container_name: db_${GROUP_NAME}
     restart: always
     environment:
-      MYSQL_DATABASE: ${DB_NAME}
+      TZ: Asia/Jakarta
+      MYSQL_DATABASE: ${DB_NAME} # ${DB_NAME} berarti mengambil DB_NAME dari environment variable. jadi akan diisi sesuai .env
       MYSQL_USER: ${DB_USER}
       MYSQL_PASSWORD: ${DB_PASS}
       MYSQL_ROOT_PASSWORD: rootpassword
     # volumes
     # Network
+    volumes:
+      - db_data:/var/lib/mysql 
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - laundry_net
 
   # --- 2. APP SERVICE ---
   app_service:
@@ -22,6 +28,7 @@ services:
     expose:
       - "3000"
     environment:
+      - TZ=Asia/Jakarta
       - DB_HOST=db_service
       - DB_USER=${DB_USER}
       - DB_PASS=${DB_PASS}
@@ -30,6 +37,8 @@ services:
     depends_on:
       - db_service
     # Network
+    networks:
+      - laundry_net
 
   # --- 3. NGINX SERVICE ---
   nginx_service:
@@ -41,7 +50,20 @@ services:
     depends_on:
       - app_service
     # Network
+    networks:
+      - laundry_net
     # volumes
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
 
 #--- VOLUMES AND NETWORKS ---
 # tambahkan bagian volumes dan networks di sini
+volumes:
+  db_data: # Ini adalah 'Key', harus sama dengan yang ada di db_service
+    name: db_data_${GROUP_NAME} # Nama asli volume di sistem Docker (db_data_D8)
+    driver: local
+
+networks:
+  laundry_net: # Ini adalah 'Key', harus sama dengan yang ada di db_service
+    name: net_laundry_${GROUP_NAME} # Nama asli network di sistem Docker (net_laundry_D8)
+    driver: bridge

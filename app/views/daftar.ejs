@@ -1,0 +1,78 @@
+<%- include('partials/header') %>
+<div class="container mx-auto px-6 py-12">
+    <h2 class="text-3xl font-black text-slate-800 mb-10">Monitoring Cucian 🧺</h2>
+    
+    <div class="bg-white rounded-[2rem] shadow-xl border border-slate-100 overflow-hidden">
+        <table class="w-full text-left">
+            <thead class="bg-slate-50 border-b">
+                <tr>
+                    <th class="p-6 text-[10px] font-bold uppercase tracking-widest text-slate-400">Pelanggan</th>
+                    <th class="p-6 text-[10px] font-bold uppercase tracking-widest text-slate-400 text-center">Tahapan Status</th>
+                    <th class="p-6 text-[10px] font-bold uppercase tracking-widest text-slate-400">Waktu (IN/OUT)</th>
+                    <th class="p-6 text-[10px] font-bold uppercase tracking-widest text-slate-400 text-center">Aksi Final</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-50">
+                <% orders.forEach(order => { %>
+                <tr class="hover:bg-blue-50/30 transition duration-200">
+                    <td class="p-6">
+                        <div class="font-bold text-slate-800"><%= order.nama_pelanggan %></div>
+                        <div class="text-[10px] text-slate-400">ID: #D8-<%= order.id_pesanan %></div>
+                    </td>
+                    
+                    <td class="p-6 text-center">
+                        <% if(order.status !== 'Diambil') { %>
+                            <form action="/update-status-laundry/<%= order.id_pesanan %>" method="POST" onchange="this.submit()">
+                                <select name="status_baru" class="text-[10px] font-black px-3 py-2 rounded-xl outline-none border-2
+                                    <%= order.status === 'Antri' ? 'bg-slate-100 border-slate-200 text-slate-500' : '' %>
+                                    <%= order.status === 'Proses' ? 'bg-blue-100 border-blue-200 text-blue-600 animate-pulse' : '' %>
+                                    <%= order.status === 'Selesai' ? 'bg-cyan-100 border-cyan-200 text-cyan-600' : '' %>">
+                                    <option value="Antri" <%= order.status === 'Antri' ? 'selected' : '' %>>🟡 ANTRI</option>
+                                    <option value="Proses" <%= order.status === 'Proses' ? 'selected' : '' %>>🔵 PROSES</option>
+                                    <option value="Selesai" <%= order.status === 'Selesai' ? 'selected' : '' %>>🟢 SELESAI</option>
+                                </select>
+                            </form>
+                        <% } else { %>
+                            <span class="px-4 py-2 rounded-xl text-[10px] font-black bg-green-500 text-white shadow-md">SUDAH DIAMBIL ✅</span>
+                        <% } %>
+                    </td>
+
+                    <td class="p-6">
+                        <div class="text-[10px] font-medium space-y-1">
+                            <div class="text-slate-500">
+                                <span class="text-blue-500 font-bold">IN:</span> 
+                                <%= new Date(order.tgl_masuk).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).replace(/\./g, ':') %> WIB
+                            </div>
+                            <div class="<%= order.tgl_keluar ? 'text-green-600 font-bold' : 'text-slate-300 italic' %>">
+                                <span class="font-bold">OUT:</span> 
+                                <%= order.tgl_keluar ? new Date(order.tgl_keluar).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).replace(/\./g, ':') + ' WIB' : 'Menunggu...' %>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td class="p-6">
+                        <div class="flex items-center justify-center gap-3">
+                            
+                            <% if (order.status !== 'Diambil') { %>
+                                <form action="/ambil-pesanan/<%= order.id_pesanan %>" method="POST">
+                                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-xl text-[10px] font-black shadow-lg shadow-blue-100 transition transform active:scale-95">
+                                        AMBIL ✅
+                                    </button>
+                                </form>
+                            <% } %>
+
+                            <form action="/delete/<%= order.id_pesanan %>" method="POST" onsubmit="return confirm('Yakin ingin menghapus data <%= order.nama_pelanggan %>?')">
+                                <button type="submit" class="p-2.5 text-rose-400 hover:bg-rose-500 hover:text-white border border-rose-100 hover:border-rose-500 rounded-xl transition duration-300 group">
+                                    <span class="text-lg group-hover:scale-110 block">🗑️</span>
+                                </button>
+                            </form>
+                            
+                        </div>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>
+<%- include('partials/footer') %>

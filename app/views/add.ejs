@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+<div class="container mx-auto max-w-xl px-6 py-12">
+    <div class="bg-white rounded-[2rem] shadow-2xl p-10 border border-slate-50">
+        <h2 class="text-2xl font-black text-slate-800 mb-8 flex items-center gap-3">
+            <span class="bg-blue-500 text-white p-2 rounded-lg text-sm">NEW</span> 
+            Tambah Transaksi
+        </h2>
+        
+        <form action="/add" method="POST" class="space-y-6">
+            <div class="space-y-4">
+                <input type="text" name="nama" placeholder="Nama Pelanggan" required 
+                    oninvalid="this.setCustomValidity('Nama pelanggannya jangan lupa diisi ya!')" 
+                    oninput="this.setCustomValidity('')"
+                    class="w-full px-5 py-4 rounded-2xl border-2 border-slate-100 focus:border-blue-400 focus:ring-4 focus:ring-blue-50 outline-none transition-all">
+                <input type="text" name="wa" placeholder="Nomor WhatsApp (08xxx)" required 
+                    oninvalid="this.setCustomValidity('Nomor WhatsApp jangan lupa diisi ya!')" 
+                    oninput="this.setCustomValidity('')"
+                    class="w-full px-5 py-4 rounded-2xl border-2 border-slate-100 focus:border-blue-400 focus:ring-4 focus:ring-blue-50 outline-none transition-all">
+                <textarea name="alamat" placeholder="Alamat Lengkap" rows="2" required 
+                    oninvalid="this.setCustomValidity('Alamatnya harus diisi buat kurir anter jemput D8!')" 
+                    oninput="this.setCustomValidity('')"
+                    class="w-full px-5 py-4 rounded-2xl border-2 border-slate-100 focus:border-blue-400 focus:ring-4 focus:ring-blue-50 outline-none transition-all"></textarea>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <select name="id_paket" class="px-5 py-4 rounded-2xl border-2 border-slate-100 bg-slate-50 outline-none font-semibold text-slate-600">
+                    <% packages.forEach(p => { %>
+                        <option value="<%= p.id_paket %>"><%= p.tipe_layanan %></option>
+                    <% }) %>
+                </select>
+                <input type="number" step="0.1" name="berat" placeholder="Berat (Kg)" required 
+                    oninvalid="this.setCustomValidity('Timbang dulu trus isi beratnya di sini ya!')" 
+                    oninput="this.setCustomValidity('')"
+                    class="px-5 py-4 rounded-2xl border-2 border-slate-100 focus:border-blue-400 outline-none transition-all font-bold">
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-5 rounded-2xl shadow-lg shadow-blue-200 transition transform active:scale-95">
+                Simpan & Proses Laundry 🚀
+            </button>
+        </form>
+    </div>
+</div>
+<%- include('partials/footer') %>

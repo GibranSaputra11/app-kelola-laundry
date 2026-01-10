@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+<main class="container mx-auto px-6 py-16">
+    <div class="text-center mb-16 animate-in fade-in zoom-in duration-700">
+        <span class="bg-blue-100 text-blue-600 px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase">Solusi Laundry Terbaik di Jogja</span>
+        <h2 class="text-5xl font-black text-slate-900 mt-4 mb-6">Pakaian Bersih, <br><span class="text-blue-500">Wangi Sepanjang Hari.</span></h2>
+        <p class="text-slate-500 max-w-xl mx-auto">Kelompok D8 menyediakan layanan cuci profesional dengan teknologi terbaru dan harga yang sangat bersahabat untuk mahasiswa.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <% packages.forEach(p => { %>
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:border-blue-300 hover:shadow-xl transition-all duration-300 group">
+                <div class="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-blue-500 transition-colors">
+                    <span class="text-2xl group-hover:scale-125 transition-transform">🧼</span>
+                </div>
+                <h4 class="font-bold text-xl text-slate-800 mb-2"><%= p.tipe_layanan %></h4>
+                <p class="text-slate-400 text-sm mb-6 leading-relaxed"><%= p.keterangan %></p>
+                <div class="text-blue-600 font-extrabold text-2xl">
+                    Rp <%= p.harga_per_kg.toLocaleString() %><span class="text-xs text-slate-300">/kg</span>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</main>
+<%- include('partials/footer') %>

@@ -1,7 +1,7 @@
 {
-  "name": "tulis-menfess",
-  "version": "1.1.0",
-  "description": "Anonymous Confession Wall",
+  "name": "app-kelola-laundry-d8",
+  "version": "1.0.0",
+  "description": "Aplikasi Pencatatan Pesanan Laundry Kelompok D8",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
